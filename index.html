@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AX-PBL 등록 시스템</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Bebas+Neue&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f2f5;
+    --surface: #ffffff;
+    --surface2: #f7f8fa;
+    --accent: #1a56db;
+    --accent2: #0e9f6e;
+    --accent-light: #e8f0fe;
+    --danger: #e02424;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+  .header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+  .logo-text {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .logo-text span { color: var(--accent); }
+  .nav-link {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .nav-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    margin-bottom: 2rem;
+    animation: slideDown 0.5s ease;
+  }
+  .page-header .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    margin-bottom: 0.85rem;
+  }
+  .page-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .page-header p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.5s 0.1s ease both;
+  }
+  .card + .card { margin-top: 1.25rem; }
+
+  /* ── STEP INDICATOR ── */
+  .step-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .step-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ── FORM ── */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .field.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  label .req {
+    color: var(--danger);
+    font-size: 0.75rem;
+  }
+  label .hint {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: auto;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1);
+  }
+  input.error, textarea.error {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(224, 36, 36, 0.08);
+  }
+  input.valid {
+    border-color: var(--accent2);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+  .field-error {
+    font-size: 0.75rem;
+    color: var(--danger);
+    display: none;
+  }
+  .field-error.show { display: block; }
+
+  .char-count {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* ── PASSWORD SECTION ── */
+  .pw-info {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.1rem;
+    margin-top: 0.5rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+  .pw-info-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .pw-info-text { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+  .pw-info-text strong { color: var(--text); }
+
+  .pw-wrapper {
+    position: relative;
+  }
+  .pw-toggle {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 1rem;
+    padding: 0.2rem;
+    transition: color 0.2s;
+  }
+  .pw-toggle:hover { color: var(--accent); }
+
+  .pw-strength {
+    display: flex;
+    gap: 3px;
+    margin-top: 0.35rem;
+  }
+  .pw-strength-bar {
+    flex: 1;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .pw-strength-bar.weak { background: var(--danger); }
+  .pw-strength-bar.medium { background: var(--accent); }
+  .pw-strength-bar.strong { background: var(--accent2); }
+
+  /* ── SUBMIT BUTTON ── */
+  .form-footer {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .form-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .btn-submit {
+    padding: 0.75rem 2rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(26, 86, 219, 0.3);
+  }
+  .btn-submit:hover {
+    background: #1447bb;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(26, 86, 219, 0.35);
+  }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit:disabled {
+    background: var(--muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-submit .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+  .btn-submit.loading .spinner { display: block; }
+  .btn-submit.loading .btn-text { opacity: 0.7; }
+
+  /* ── SUCCESS CARD ── */
+  #successCard {
+    display: none;
+    animation: scaleIn 0.4s ease;
+  }
+  .success-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.2rem;
+  }
+  .success-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+  .success-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+  .id-box {
+    background: #f8fafc;
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  .id-box-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .id-box-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--accent);
+    word-break: break-all;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .id-box-value:hover { color: #1447bb; }
+  .copy-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 0.2rem;
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+  .copy-btn:hover { color: var(--accent); }
+  .success-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .btn-secondary {
+    padding: 0.65rem 1.4rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-light);
+  }
+  .btn-primary-sm {
+    padding: 0.65rem 1.4rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .btn-primary-sm:hover { background: #1447bb; }
+
+  /* ── NOTICE ── */
+  .notice {
+    background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.2rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.82rem;
+    color: #1e40af;
+    line-height: 1.65;
+    animation: fadeUp 0.5s 0.2s ease both;
+  }
+  .notice-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+  /* ── CONFIG BANNER ── */
+  .config-banner {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    font-size: 0.82rem;
+    color: #92400e;
+    line-height: 1.65;
+    animation: fadeUp 0.4s ease both;
+  }
+  .config-banner code {
+    font-family: 'DM Mono', monospace;
+    background: rgba(0,0,0,0.07);
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    font-size: 0.78rem;
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: #111827;
+    color: white;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s;
+    z-index: 9999;
+    pointer-events: none;
+    max-width: 320px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+  #toast.success { background: #065f46; }
+  #toast.error { background: #991b1b; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    margin-top: 2rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 600px) {
+    main { padding: 1.5rem 1rem 3rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .card { padding: 1.5rem; }
+    .form-footer { flex-direction: column; align-items: stretch; }
+    .btn-submit { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-mark">AX</div>
+      <span class="logo-text"><span>AX-PBL</span> 등록 시스템</span>
+    </div>
+    <a href="lookup.html" class="nav-link">
+      🔍 등록 정보 조회
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- CONFIG WARNING -->
+  <div class="config-banner" id="configBanner">
+    <span>⚙️</span>
+    <div>
+      <strong>Supabase 설정 필요</strong><br>
+      이 페이지를 사용하기 전에 하단 스크립트의 <code>SUPABASE_URL</code>과 <code>SUPABASE_ANON_KEY</code>를 실제 값으로 교체해주세요.
+      설정 방법은 <code>SETUP.md</code>를 참조하세요.
+    </div>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="tag">✦ 신규 등록</div>
+    <h1>AX-PBL 참여 등록</h1>
+    <p>아래 양식을 작성하여 AX-PBL 프로그램에 등록하세요.<br>등록 완료 후 고유 식별자를 발급해 드립니다.</p>
+  </div>
+
+  <!-- REGISTRATION FORM CARD -->
+  <div class="card" id="formCard">
+    <div class="step-row">
+      <div class="step-dot">1</div>
+      <span class="step-label">기본 정보 입력</span>
+    </div>
+
+    <form id="registerForm" novalidate>
+      <div class="form-grid">
+
+        <!-- 이름 -->
+        <div class="field">
+          <label for="name">
+            이름 <span class="req">*</span>
+          </label>
+          <input type="text" id="name" name="name"
+            placeholder="홍길동"
+            autocomplete="name"
+            maxlength="50">
+          <span class="field-error" id="name-error">이름을 입력해주세요.</span>
+        </div>
+
+        <!-- 전화번호 -->
+        <div class="field">
+          <label for="phone">
+            전화번호 <span class="req">*</span>
+            <span class="hint">숫자만 입력</span>
+          </label>
+          <input type="tel" id="phone" name="phone"
+            placeholder="010-0000-0000"
+            autocomplete="tel"
+            maxlength="20">
+          <span class="field-error" id="phone-error">올바른 전화번호를 입력해주세요.</span>
+        </div>
+
+        <!-- 이메일 -->
+        <div class="field full">
+          <label for="email">
+            이메일 <span class="req">*</span>
+          </label>
+          <input type="email" id="email" name="email"
+            placeholder="example@pusan.ac.kr"
+            autocomplete="email"
+            maxlength="100">
+          <span class="field-error" id="email-error">올바른 이메일 주소를 입력해주세요.</span>
+        </div>
+
+        <!-- 소개 -->
+        <div class="field full">
+          <label for="bio">
+            소개 <span class="req">*</span>
+            <span class="hint" id="bioCount">0 / 500</span>
+          </label>
+          <textarea id="bio" name="bio"
+            placeholder="소속, 연구 분야, AX-PBL 참여 목적 등을 간략히 작성해주세요."
+            maxlength="500"
+            rows="4"></textarea>
+          <span class="field-error" id="bio-error">소개를 입력해주세요. (최소 10자)</span>
+        </div>
+
+        <!-- 비밀번호 -->
+        <div class="field full">
+          <label for="password">
+            비밀번호 <span class="req">*</span>
+            <span class="hint">나중에 정보 조회에 사용</span>
+          </label>
+          <div class="pw-wrapper">
+            <input type="password" id="password" name="password"
+              placeholder="8자 이상, 영문+숫자 포함"
+              maxlength="50">
+            <button type="button" class="pw-toggle" onclick="togglePw('password')" title="비밀번호 표시/숨기기">👁</button>
+          </div>
+          <div class="pw-strength" id="pwStrength">
+            <div class="pw-strength-bar" id="bar1"></div>
+            <div class="pw-strength-bar" id="bar2"></div>
+            <div class="pw-strength-bar" id="bar3"></div>
+          </div>
+          <span class="field-error" id="password-error">비밀번호는 8자 이상, 영문과 숫자를 포함해야 합니다.</span>
+        </div>
+
+        <!-- 비밀번호 확인 -->
+        <div class="field full">
+          <label for="passwordConfirm">비밀번호 확인 <span class="req">*</span></label>
+          <div class="pw-wrapper">
+            <input type="password" id="passwordConfirm" name="passwordConfirm"
+              placeholder="비밀번호 재입력"
+              maxlength="50">
+            <button type="button" class="pw-toggle" onclick="togglePw('passwordConfirm')" title="비밀번호 표시/숨기기">👁</button>
+          </div>
+          <span class="field-error" id="passwordConfirm-error">비밀번호가 일치하지 않습니다.</span>
+        </div>
+
+      </div>
+
+      <!-- PASSWORD INFO -->
+      <div class="pw-info" style="margin-top: 1rem;">
+        <span class="pw-info-icon">🔐</span>
+        <div class="pw-info-text">
+          <strong>비밀번호 안내</strong><br>
+          입력한 비밀번호는 암호화되어 저장됩니다. 등록 완료 후 발급된 <strong>식별자(UUID)</strong>와 이 비밀번호로 등록 정보를 조회·수정할 수 있습니다.
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="form-footer">
+        <span class="form-note">* 필수 입력 항목</span>
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <div class="spinner" id="spinner"></div>
+          <span class="btn-text">등록하기</span>
+          <span>→</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- SUCCESS CARD -->
+  <div class="card" id="successCard">
+    <div class="success-icon">✅</div>
+    <div class="success-title">등록이 완료되었습니다!</div>
+    <div class="success-desc">
+      아래 식별자와 비밀번호를 안전한 곳에 보관하세요.<br>
+      정보 조회 및 수정 시 필요합니다.
+    </div>
+    <div class="id-box">
+      <div class="id-box-label">🔑 나의 등록 식별자 (UUID)</div>
+      <div class="id-box-value" id="displayUuid">
+        <span id="uuidText">-</span>
+        <button class="copy-btn" onclick="copyUuid()" title="복사">📋</button>
+      </div>
+    </div>
+    <div class="id-box">
+      <div class="id-box-label">📋 등록 정보 요약</div>
+      <div style="font-size: 0.85rem; color: var(--muted); line-height: 2;" id="summaryText"></div>
+    </div>
+    <div class="success-actions">
+      <button class="btn-secondary" onclick="resetForm()">➕ 새로 등록하기</button>
+      <a href="lookup.html" class="btn-primary-sm">🔍 등록 정보 조회하기</a>
+    </div>
+  </div>
+
+  <!-- NOTICE -->
+  <div class="notice">
+    <span class="notice-icon">ℹ️</span>
+    <div>
+      등록하신 정보는 AX-PBL 프로그램 운영 목적으로만 사용됩니다.
+      이미 등록하셨다면 <a href="lookup.html" style="color: var(--accent); text-decoration: none; font-weight: 600;">조회 페이지</a>에서 식별자와 비밀번호로 정보를 확인하실 수 있습니다.
+    </div>
+  </div>
+</main>
+
+<footer>
+  AX-PBL 등록 시스템 &nbsp;·&nbsp; Powered by Supabase &nbsp;·&nbsp;
+  <a href="lookup.html" style="color: var(--accent); text-decoration: none;">등록 조회</a>
+</footer>
+
+<div id="toast"></div>
+
+<!-- ════════════════════════════════════════════
+     SUPABASE CONFIG — 여기서 설정값을 변경하세요
+═══════════════════════════════════════════════ -->
+<script>
+  // ⚠️ 아래 두 값을 Supabase 프로젝트의 실제 값으로 교체하세요
+  const SUPABASE_URL  = 'https://obqtipuschdodnlyhxsg.supabase.co';
+  const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9icXRpcHVzY2hkb2RubHloeHNnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5MzQxMDUsImV4cCI6MjA5MDUxMDEwNX0.FIiH7-WNKywyj5wEsfzCKEkVcOzGLeKoJLM4drkMqjI';
+
+  // 설정 여부 확인
+  const isConfigured = !SUPABASE_URL.includes('YOUR_PROJECT_ID');
+  if (isConfigured) {
+    document.getElementById('configBanner').style.display = 'none';
+  }
+</script>
+
+<script>
+  // ── UTILS ──────────────────────────────────────────────
+
+  function generateUUID() {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+      const r = Math.random() * 16 | 0;
+      return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+    });
+  }
+
+  // Simple bcrypt-like hash using Web Crypto API (SHA-256 + salt)
+  async function hashPassword(password) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const saltHex = Array.from(salt).map(b => b.toString(16).padStart(2, '0')).join('');
+    const encoder = new TextEncoder();
+    const data = encoder.encode(saltHex + password);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    return `sha256:${saltHex}:${hashHex}`;
+  }
+
+  async function verifyPassword(password, storedHash) {
+    const parts = storedHash.split(':');
+    if (parts.length !== 3 || parts[0] !== 'sha256') return false;
+    const saltHex = parts[1];
+    const encoder = new TextEncoder();
+    const data = encoder.encode(saltHex + password);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    return hashHex === parts[2];
+  }
+
+  // Supabase REST helper
+  async function supabaseInsert(table, payload) {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON,
+        'Authorization': `Bearer ${SUPABASE_ANON}`,
+        'Prefer': 'return=representation'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.message || '서버 오류가 발생했습니다.');
+    }
+    return res.json();
+  }
+
+  // Toast
+  function showToast(msg, type = '') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = type ? `show ${type}` : 'show';
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.className = '', 3500);
+  }
+
+  // ── VALIDATION ────────────────────────────────────────
+
+  function setError(field, show) {
+    const el = document.getElementById(`${field}-error`);
+    const input = document.getElementById(field);
+    if (el) el.classList.toggle('show', show);
+    if (input) input.classList.toggle('error', show);
+    if (input && !show) input.classList.add('valid');
+  }
+
+  function validateEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+  function validatePhone(v) {
+    return /^[\d\s\-+()]{7,20}$/.test(v);
+  }
+  function validatePassword(v) {
+    return v.length >= 8 && /[a-zA-Z]/.test(v) && /\d/.test(v);
+  }
+
+  function checkPasswordStrength(pw) {
+    const bars = [document.getElementById('bar1'), document.getElementById('bar2'), document.getElementById('bar3')];
+    bars.forEach(b => b.className = 'pw-strength-bar');
+    if (!pw) return;
+    const hasLen = pw.length >= 8;
+    const hasAlpha = /[a-zA-Z]/.test(pw);
+    const hasNum = /\d/.test(pw);
+    const hasSpecial = /[^a-zA-Z\d]/.test(pw);
+    const score = [hasLen, hasAlpha && hasNum, hasSpecial && pw.length >= 12].filter(Boolean).length;
+    const cls = ['weak', 'medium', 'strong'];
+    for (let i = 0; i < score; i++) bars[i].className = `pw-strength-bar ${cls[score - 1]}`;
+  }
+
+  function validateForm() {
+    let ok = true;
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const bio = document.getElementById('bio').value.trim();
+    const pw = document.getElementById('password').value;
+    const pwc = document.getElementById('passwordConfirm').value;
+
+    setError('name', !name);                         if (!name) ok = false;
+    setError('email', !validateEmail(email));         if (!validateEmail(email)) ok = false;
+    setError('phone', !validatePhone(phone));         if (!validatePhone(phone)) ok = false;
+    setError('bio', bio.length < 10);                if (bio.length < 10) ok = false;
+    setError('password', !validatePassword(pw));      if (!validatePassword(pw)) ok = false;
+    setError('passwordConfirm', pw !== pwc);          if (pw !== pwc) ok = false;
+
+    return ok;
+  }
+
+  // ── PHONE FORMAT ──────────────────────────────────────
+  document.getElementById('phone').addEventListener('input', function () {
+    let v = this.value.replace(/\D/g, '');
+    if (v.length <= 3) this.value = v;
+    else if (v.length <= 7) this.value = v.slice(0,3) + '-' + v.slice(3);
+    else if (v.length <= 11) this.value = v.slice(0,3) + '-' + v.slice(3,7) + '-' + v.slice(7);
+    else this.value = v.slice(0,3) + '-' + v.slice(3,7) + '-' + v.slice(7,11);
+  });
+
+  // ── BIO CHAR COUNT ────────────────────────────────────
+  document.getElementById('bio').addEventListener('input', function () {
+    document.getElementById('bioCount').textContent = `${this.value.length} / 500`;
+  });
+
+  // ── PASSWORD STRENGTH ─────────────────────────────────
+  document.getElementById('password').addEventListener('input', function () {
+    checkPasswordStrength(this.value);
+  });
+
+  // ── PW TOGGLE ─────────────────────────────────────────
+  function togglePw(id) {
+    const input = document.getElementById(id);
+    input.type = input.type === 'password' ? 'text' : 'password';
+  }
+
+  // ── FORM SUBMIT ───────────────────────────────────────
+  document.getElementById('registerForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (!validateForm()) {
+      showToast('⚠️ 입력 내용을 확인해주세요.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.classList.add('loading');
+    btn.querySelector('.btn-text').textContent = '처리 중...';
+
+    try {
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const phone   = document.getElementById('phone').value.trim();
+      const bio     = document.getElementById('bio').value.trim();
+      const pw      = document.getElementById('password').value;
+
+      const uuid    = generateUUID();
+      const pwHash  = await hashPassword(pw);
+      const now     = new Date().toISOString();
+
+      const payload = {
+        id:           uuid,
+        name:         name,
+        email:        email,
+        phone:        phone,
+        bio:          bio,
+        password_hash: pwHash,
+        created_at:   now,
+        updated_at:   now
+      };
+
+      if (isConfigured) {
+        await supabaseInsert('ax_pbl_registrations', payload);
+      } else {
+        // DEMO MODE: simulate delay
+        await new Promise(r => setTimeout(r, 1200));
+        console.log('[DEMO] Payload:', payload);
+      }
+
+      // Show success
+      document.getElementById('formCard').style.display = 'none';
+      document.getElementById('successCard').style.display = 'block';
+      document.getElementById('uuidText').textContent = uuid;
+
+      // Summary
+      document.getElementById('summaryText').innerHTML = `
+        <strong>이름:</strong> ${name}<br>
+        <strong>이메일:</strong> ${email}<br>
+        <strong>전화번호:</strong> ${phone}<br>
+        <strong>등록 일시:</strong> ${new Date(now).toLocaleString('ko-KR')}
+      `;
+
+      // Store in sessionStorage for lookup page convenience
+      sessionStorage.setItem('ax_last_uuid', uuid);
+
+      showToast('✅ 등록이 완료되었습니다!', 'success');
+
+    } catch (err) {
+      showToast(`❌ 오류: ${err.message}`, 'error');
+      btn.disabled = false;
+      btn.classList.remove('loading');
+      btn.querySelector('.btn-text').textContent = '등록하기';
+    }
+  });
+
+  // ── COPY UUID ─────────────────────────────────────────
+  async function copyUuid() {
+    const uuid = document.getElementById('uuidText').textContent;
+    try {
+      await navigator.clipboard.writeText(uuid);
+      showToast('📋 식별자가 복사되었습니다!', 'success');
+    } catch {
+      showToast('복사에 실패했습니다. 직접 선택하여 복사해주세요.');
+    }
+  }
+
+  // ── RESET FORM ────────────────────────────────────────
+  function resetForm() {
+    document.getElementById('registerForm').reset();
+    document.getElementById('bioCount').textContent = '0 / 500';
+    document.getElementById('successCard').style.display = 'none';
+    document.getElementById('formCard').style.display = 'block';
+    document.querySelectorAll('.pw-strength-bar').forEach(b => b.className = 'pw-strength-bar');
+    document.querySelectorAll('input, textarea').forEach(el => {
+      el.classList.remove('error', 'valid');
+    });
+  }
+</script>
+</body>
+</html>
